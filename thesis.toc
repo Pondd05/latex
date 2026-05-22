@@ -1,0 +1,33 @@
+\changetocdepth {3}
+\babel@toc {vietnamese}{}\relax 
+\contentsline {chapter}{Tóm tắt đồ án}{1}{chapter*.5}%
+\contentsline {chapter}{\chapternumberline {1}Mở đầu}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Lý do chọn đề tài}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Mục tiêu đề tài}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Đối tượng nghiên cứu}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Phạm vi nghiên cứu}{4}{section.1.4}%
+\contentsline {chapter}{\chapternumberline {2}Tổng quan đề tài}{5}{chapter.2}%
+\contentsline {chapter}{\chapternumberline {3}Phương pháp nghiên cứu}{6}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Cơ sở lý thuyết}{6}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Vi điều khiển và Nền tảng điều khiển không dây}{6}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Hệ thống Cảm biến và Cơ cấu chấp hành }{8}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Giao thức truyền nối tiếp UART }{13}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Thuật toán Logic mờ (Fuzzy Logic) }{14}{subsection.3.1.4}%
+\contentsline {section}{\numberline {3.2}Các phương pháp nghiên cứu}{14}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Thiết kế sơ đồ hệ thống (System diagram)}{14}{subsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.1.1}Các khối thành phần và vai trò}{15}{subsubsection.3.2.1.1}%
+\contentsline {subsection}{\numberline {3.2.2}Thiết kế giao thức truyền thông UART }{17}{subsection.3.2.2}%
+\contentsline {chapter}{\chapternumberline {4}Kết quả và đánh giá}{18}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Kết quả}{18}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Sản phẩm Sumorobot hoàn thiện}{18}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Kết quả kiểm thử các chức năng}{19}{subsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.2.1}Chức năng chống đi ra ngoài viền}{19}{subsubsection.4.1.2.1}%
+\contentsline {subsubsection}{\numberline {4.1.2.2}Chức năng săn tìm đối thủ}{19}{subsubsection.4.1.2.2}%
+\contentsline {subsubsection}{\numberline {4.1.2.3}Chức năng điều khiển và giao tiếp hệ thống }{20}{subsubsection.4.1.2.3}%
+\contentsline {section}{\numberline {4.2}Đánh giá}{20}{section.4.2}%
+\contentsline {chapter}{\chapternumberline {5}Kết luận và hướng phát triển}{21}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Hướng phát triển}{21}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Phát triển về cơ khí và động lực học }{21}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Phát triển về bộ điều khiển và thuật toán hãm tốc }{21}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Phát triển về cảm biến}{21}{subsection.5.1.3}%
+\contentsline {section}{\numberline {5.2}Kết luận}{22}{section.5.2}%

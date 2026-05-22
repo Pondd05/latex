@@ -1,0 +1,28 @@
+\chapter{Kết quả và đánh giá}
+\label{chap:chap4}
+
+\section{Kết quả}
+
+\subsection{Sản phẩm Sumorobot hoàn thiện}
+Sau quá trình nghiên cứu, thiết kế kiến trúc phần mềm và gia công cơ khí, mô hình Sumorobot đã được hoàn thiện cấu trúc và vận hành ổn định theo đúng nguyên lý thiết kế đề ra. Kết cấu tổng thể của robot đảm bảo tính nhỏ gọn, trọng tâm hạ thấp tối đa giúp tăng cường độ bám đường và tối ưu hóa lực đẩy khi xảy ra va chạm trực diện. Hệ thống phân phối nguồn, vi xử lý trung tâm STM32F103C8T6, mạch cầu H L298N và hệ thống dây tín hiệu được đi dây bọc cách điện gọn gàng, phân tầng rõ ràng, giúp hạn chế tối đa hiện tượng ngắn mạch và thuận tiện cho việc theo dõi, hiệu chỉnh trong quá trình vận hành thực tế.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{sumo_robot.jpg}
+    \caption{Sumorobot hoàn thiện.}
+    \label{fig:sumorobot}
+\end{figure}
+
+\subsection{Kết quả kiểm thử các chức năng}
+\subsubsection{Chức năng chống đi ra ngoài viền}
+Qua kiểm thử thực tế trên sân đấu(nền trắng vạch biên đen), hệ thống xử lý ngắt nguyên tử hoạt động chính xác. Khi robot di chuyển với tốc độ cao và chạm vạch biên, cờ ngắt line\_flag lập tức được kích hoạt. Robot phản xạ dừng và lùi ly tâm an toàn trong chu kỳ 400ms, sau đó xoay góc hướng tâm trong 550ms để trở lại lòng sân đấu thành công. Tỷ lệ thoát viền sinh tồn đạt rất cao. 
+\subsubsection{Chức năng săn tìm đối thủ}
+Cụm 3 cảm biến siêu âm HC-SR04 thực hiện quét không gian liên tục mà không gặp hiện tượng nghẽn thuật toán (Non-blocking). Dữ liệu khoảng cách góc trái, giữa và phải được bộ hàm toán học mờ \texttt{Fuzzy\_Control()} xử lý mượt mà. Robot có khả năng tự động đi tới và húc trực diện khi đối thủ xuất hiện ở trong sàn đấu.
+\subsubsection{Chức năng điều khiển và giao tiếp hệ thống }
+Cổng truyền thông UART DMA giữa ESP32 và STM32 duy trì kết nối liên tục. Ở chế độ Auto, robot vận hành tự hành hoàn toàn ổn định. Khi chuyển sang chế độ Manual, robot tiếp nhận và phản hồi tức thời các lệnh điều hướng từ giao diện điều khiển với độ trễ ghi nhận dưới 50ms. 
+\section{Đánh giá}
+Bên cạnh các kết quả thực nghiệm đạt được, hệ thống vẫn tồn tại một số hạn chế khách quan cần được khắc phục trong các giai đoạn phát triển tiếp theo: 
+\begin{itemize}[label=-, leftmargin=*]
+    \item Hiện tượng lỏng dây dẫn và đầu nối: Do đặc thù xe phải vận hành liên tục và xảy ra các va chạm lực lớn khi đồ vật, hệ thống dây dẫn dễ bị lỏng hoặc rớt ra. Hiện tượng này đôi khi gây ra lỗi mất kết nối tín hiệu tạm thời giữa vi điều khiển trung tâm và các module ngoại vi trong lúc thi đấu. 
+    \item Hạn chế về quán tính và hệ thống phanh : Khi robot tăng tốc ở tốc độ cao (nhờ xung PWM lớn) để săn tìm mục tiêu, quán tính của xe trở nên rất lớn dẫn đến việc khi robot đi sát vạch biên, dù cảm biến dò line đã phát hiện ra vạch đen nhưng quán tính quá lớn khiến robot không thể phanh kịp, dẫn đến việc xe bị trượt ra khỏi sân đấu. 
+\end{itemize}
+

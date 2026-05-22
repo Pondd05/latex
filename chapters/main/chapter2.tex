@@ -1,0 +1,13 @@
+\chapter{Tổng quan đề tài}
+\label{chap:chap2}
+
+Trong bối cảnh công nghệ hiện nay, Robot Sumo đã trở thành một nền tảng quan trọng để thử nghiệm các hệ thống nhúng và thuật toán điều khiển thông minh. Yêu cầu thực tế đặt ra là robot không chỉ cần kết cấu cơ khí bền bỉ mà còn phải có khả năng phản xạ cực nhanh, đi kèm với các tính năng giám sát không dây để người chơi dễ dàng tương tác và quản lý trạng thái vận hành.\\
+
+\indent Các nghiên cứu phổ biến hiện nay thường sử dụng một vi điều khiển duy nhất để thực hiện các chiến thuật dựa trên cấu trúc rẽ nhánh "nếu - thì" (if-else) đơn giản. Về mặt đường truyền, các mô hình này chủ yếu sử dụng Bluetooth hoặc sóng RF tầm ngắn, điều này vô tình gây ra hạn chế về khoảng cách điều khiển và thiếu đi một giao diện giám sát dữ liệu trực quan theo thời gian thực.\\
+
+\indent Tuy nhiên, kiến trúc đơn chip truyền thống thường gây ra độ trễ lớn khi hệ thống phải xử lý đồng thời dữ liệu cảm biến và duy trì kết nối mạng. Hơn nữa, việc điều khiển bằng các câu lệnh logic cố định khiến robot hoạt động rất máy móc, dễ bị mất phương hướng khi gặp nhiễu tín hiệu hoặc không kịp phản ứng trước những thay đổi bất ngờ từ phía đối thủ trên sân đấu.\\
+
+\indent Để giải quyết triệt để các vấn đề trên, nhóm đã triển khai hệ thống xử lý phân tán giữa STM32F103C8T6 và ESP32 thông qua giao thức UART. Giải pháp này giúp tách biệt nhiệm vụ điều khiển thời gian thực và kết nối không dây qua Blynk, đồng thời việc ứng dụng thuật toán Logic mờ giúp robot xử lý dữ liệu cảm biến mềm dẻo hơn, đảm bảo khả năng tự hành thông minh và ổn định đường truyền.
+
+
+

@@ -1,0 +1,61 @@
+\documentclass[final]{hcmuitthesis}
+
+% --- THÔNG TIN IN LÊN TRANG BÌA ---
+\upperuniname{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}
+\uniname{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN}
+\deptname{KHOA KỸ THUẬT MÁY TÍNH}
+
+\title{BÁO CÁO ĐỒ ÁN MÔN HỌC HỆ THỐNG NHÚNG\\
+SUMOROBOT TỰ HÀNH}
+
+
+\supervisor{GIẢNG VIÊN HƯỚNG DẪN}
+\supervisorname{ThS. Đoàn Duy}
+
+\stunamewithid{Trịnh Nguyễn Thanh Bình - 23520162\\
+Bùi Quốc Bảo - 23520092\\
+Diệp Thanh Phong - 23521160\\
+Lê Trần Huỳnh Phong - 23521164}
+
+\reportplace{TP. HỒ CHÍ MINH, NĂM }
+
+\begin{document}
+
+\coverpage
+\secondcoverpage
+
+\pagenumbering{gobble}
+\pagestyle{empty}
+{
+    \let\oldaddcontentsline\addcontentsline
+    \renewcommand{\addcontentsline}[3]{}
+
+    % 1. ĐƯỜNG DẪN MỚI CHO LỜI CẢM ƠN
+    \input{chapters/main/loicamon.tex}
+    \cleardoublepage
+
+    \tableofcontents
+    \cleardoublepage
+
+    \let\addcontentsline\oldaddcontentsline
+}
+
+% Lệnh này sẽ tự động tìm chính xác file tại 'chapters/main/summary.tex' mà bạn vừa tạo
+\mainthesis
+
+% 2. ĐƯỜNG DẪN MỚI CHO CHƯƠNG 1
+\include{chapters/main/chapter1}
+
+% 3. ĐƯỜNG DẪN MỚI CHO CHƯƠNG 2
+\include{chapters/main/chapter2}
+
+% 4. ĐƯỜNG DẪN MỚI CHO CHƯƠNG 3
+\include{chapters/main/chapter3}
+
+% 5. ĐƯỜNG DẪN MỚI CHO CHƯƠNG 4
+\include{chapters/main/chapter4}
+
+% 6. ĐƯỜNG DẪN MỚI CHO CHƯƠNG 5
+\include{chapters/main/chapter5}
+
+\end{document}

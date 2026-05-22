@@ -1,0 +1,5 @@
+\chapter*{\centering{Tóm tắt đồ án}}
+\addcontentsline{toc}{chapter}{Tóm tắt đồ án}
+
+Đồ án thực hiện thiết kế và chế tạo Robot Sumo ứng dụng hệ thống nhúng không dây, kết hợp linh hoạt giữa khả năng tự hành và điều khiển từ xa. Hệ thống sử dụng kiến trúc xử lý song hành với hai vi điều khiển chính: STM32F103C8T6 đảm nhiệm việc điều khiển động cơ DC qua mạch cầu H và xử lý dữ liệu cảm biến; trong khi ESP32 đóng vai trò là trạm kết nối không dây, cho phép giám sát và điều khiển robot qua ứng dụng Blynk. Hai vi xử lý liên lạc với nhau ổn định thông qua giao thức UART.\\
+\indent Robot vận hành với hai chế độ chính: chế độ Manual cho phép người dùng điều khiển trực tiếp qua giao diện thanh trượt trên điện thoại; và chế độ Auto sử dụng thuật toán Logic mờ (Fuzzy Logic). Thuật toán này giúp robot xử lý thông tin từ cảm biến siêu âm và hồng ngoại một cách thông minh để tự động tìm kiếm, tấn công đối thủ và tránh khỏi vạch sân thi đấu. Kết quả thực nghiệm cho thấy hệ thống hoạt động ổn định, đường truyền dữ liệu giữa hai vi điều khiển đạt độ chính xác cao, đáp ứng tốt yêu cầu về thời gian thực và chiến thuật trong thi đấu Robot Sumo.

@@ -1,0 +1,45 @@
+\chapter{Mở đầu}
+\label{chap:chap1}
+
+\section{Lý do chọn đề tài}
+Robot Sumo là một bài toán kinh điển trong lĩnh vực nhúng, đòi hỏi sự kết hợp khắt khe giữa tốc độ xử lý và khả năng phản xạ chính xác. Tuy nhiên, phần lớn các dòng robot hiện nay vẫn gặp hạn chế trong việc cân bằng giữa nhiệm vụ điều khiển thời gian thực và khả năng kết nối không dây tầm xa. Để giải quyết vấn đề này, nhóm quyết định thực hiện đề tài xây dựng Robot Sumo sử dụng hệ thống xử lý phân tán với hai vi điều khiển là STM32F103C8T6và ESP32.\\
+
+\indent Lý do nhóm lựa chọn kiến trúc này xuất phát từ nhu cầu tối ưu hóa hiệu suất hệ thống. Trong khi STM32F103C8T6 đảm nhiệm cực tốt vai trò điều khiển các cơ cấu chấp hành như động cơ DC và đọc cảm biến với độ trễ thấp, thì ESP32 lại là giải pháp hàng đầu để hiện thực hóa khả năng kết nối Wi-Fi thông qua nền tảng Blynk. Việc tách biệt hai nhiệm vụ này giúp hệ thống hoạt động ổn định hơn, tránh hiện tượng nghẽn xử lý khi robot vừa phải tính toán thuật toán, vừa phải duy trì giao diện điều khiển trên điện thoại.\\
+
+\indent Bên cạnh đó, thay vì sử dụng các thuật toán so sánh ngưỡng đơn giản, nhóm đã tích hợp thuật toán Logic mờ (Fuzzy Logic). Việc ứng dụng Fuzzy Logic giúp robot có khả năng xử lý linh hoạt các tình huống thực tế trên sân đấu như: bám đuổi đối thủ khi ở xa, tăng tốc tấn công khi ở gần và phản xạ tức thời khi chạm vạch kẻ sân dựa trên dữ liệu từ cảm biến siêu âm và hồng ngoại. Đây là cơ hội để nhóm nghiên cứu sâu về giao thức giao tiếp UART giữa hai dòng chip phổ biến cũng như ứng dụng lý thuyết điều khiển thông minh vào sản phẩm thực tế.
+
+\section{Mục tiêu đề tài}
+Mục tiêu chính của đồ án là thiết kế và xây dựng thành công một hệ thống Robot Sumo hoàn chỉnh, có khả năng vận hành ổn định trong môi trường thi đấu thực tế. Cụ thể, nhóm đã đặt ra ba mục tiêu chi tiết như sau:\\
+\indent\textbf{Về mặt phần cứng: }
+\begin{itemize}[label=-]
+    \item Thiết kế và lắp ráp cấu trúc cơ khí của robot đảm bảo độ bền, trọng lượng và kích thước theo tiêu chuẩn của một Sumo Robot.
+    \item Xây dựng mạch điện tử kết hợp giữa vi điều khiển STM32F103C8T6 và ESP32, đảm bảo hệ thống đi dây gọn gàng, chống nhiễu tốt cho các cảm biến siêu âm và hồng ngoại.
+    \item Tối ưu hóa việc sử dụng mạch cầu H để điều khiển động cơ DC, đảm bảo robot có đủ lực đẩy và tốc độ phản xạ cần thiết.
+\end{itemize}
+
+\indent\textbf{Về mặt phần mềm và thuật toán: }
+\begin{itemize}[label=-]
+    \item Thiết lập giao thức giao tiếp UART giữa STM32F103C8T6 và ESP32 để truyền nhận dữ liệu điều khiển và trạng thái robot với độ trễ thấp nhất.
+    \item Lập trình giao diện điều khiển trên ứng dụng Blynk, cho phép người dùng chuyển đổi linh hoạt giữa các chế độ và điều khiển robot từ xa qua Wi-Fi.
+    \item Triển khai thuật toán Logic mờ (Fuzzy Logic) trên STM32F103C8T6 để xử lý dữ liệu từ cảm biến, giúp robot tự đưa ra quyết định di chuyển, tìm kiếm đối thủ và tránh vạch sân một cách thông minh ở chế độ tự động.
+\end{itemize}
+
+\indent\textbf{Về mặt vận hành: }
+\begin{itemize}[label=-]
+    \item Robot phải hoạt động ổn định ở cả hai chế độ Manual và Auto mà không xảy ra hiện tượng mất kết nối.    
+    \item Đảm bảo tính chính xác của hệ thống cảm biến trong việc nhận diện đối thủ và ranh giới sân đấu trong điều kiện môi trường có nhiễu sáng hoặc nhiễu âm.
+    \item Kiểm chứng khả năng phản xạ và chiến thuật của robot thông qua thực nghiệm.
+\end{itemize}
+
+\section{Đối tượng nghiên cứu}
+
+Đối tượng nghiên cứu của đề tài bao gồm:
+\begin{itemize}[label=-]
+    \item Giao tiếp UART giữa STM32F103C8T6 và ESP32: Nghiên cứu phương thức truyền nhận dữ liệu nối tiếp, xây dựng cấu trúc gói tin để đồng bộ hóa lệnh điều khiển và trạng thái hệ thống giữa hai vi điều khiển.
+    \item Hệ thống điều khiển và giám sát qua Blynk: Nghiên cứu cách thức truyền nhận dữ liệu không dây qua Wi-Fi, kết nối các chân ảo (Virtual Pins) trên app Blynk với ESP32 để điều khiển robot từ xa.
+    \item Thuật toán Logic mờ (Fuzzy Logic): Nghiên cứu xây dựng tập luật và các hàm thuộc để xử lý dữ liệu từ cảm biến, giúp robot ra quyết định di chuyển thông minh trong chế độ tự động.
+    \item Hệ thống cảm biến và cơ cấu chấp hành: Nghiên cứu đặc tính phản hồi của cảm biến siêu âm, cảm biến hồng ngoại và phương pháp điều khiển tốc độ động cơ DC qua mạch cầu H bằng xung PWM.
+\end{itemize}
+
+\section{Phạm vi nghiên cứu}
+Đề tài được thực hiện trong khuôn khổ đồ án cuối kỳ môn Thiết kế Hệ thống nhúng không dây, tập trung vào việc nghiên cứu và chế tạo mô hình Robot Sumo ở quy mô thực nghiệm. Nội dung trọng tâm bao gồm việc thiết kế kết cấu cơ khí tối ưu, xây dựng hệ thống xử lý phân tán giữa hai vi điều khiển STM32F103C8T6 và ESP32, đồng thời triển khai thuật toán Logic mờ để điều khiển robot tự hành. Thí nghiệm đánh giá sẽ tập trung vào độ ổn định của đường truyền dữ liệu qua Blynk và khả năng phản xạ của robot trong các tình huống đối đầu cơ bản trên sân đấu. Các vấn đề về tối ưu hóa thuật toán học máy chuyên sâu hay các cơ cấu cơ khí phức tạp khác không thuộc phạm vi nghiên cứu của đề tài này. 

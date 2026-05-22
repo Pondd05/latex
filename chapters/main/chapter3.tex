@@ -1,0 +1,135 @@
+\chapter{Phương pháp nghiên cứu}
+\label{chap:chap3}
+
+\section{Cơ sở lý thuyết}
+
+\subsection{Vi điều khiển và Nền tảng điều khiển không dây}
+\subsubsection*{1. Vi điều khiển STM32F103C8T6}
+Dòng vi điều khiển STM32F103C8T6 dựa trên kiến trúc ARM Cortex-M3 32-bit là bộ não xử lý trung tâm của robot. Với tốc độ clock lên tới 72MHz, nó cung cấp khả năng tính toán mạnh mẽ cho các thuật toán điều khiển thời gian thực. Đặc biệt, hệ thống tận dụng các bộ Timer tích hợp để cấu hình chế độ PWM (Pulse Width Modulation), cho phép điều khiển chính xác tốc độ động cơ DC. Ngoài ra, các bộ ngoại vi như ADC và GPIO tốc độ cao giúp việc thu thập dữ liệu từ cảm biến siêu âm và hồng ngoại đạt độ phân giải và tốc độ đáp ứng cần thiết cho các pha đối kháng nhanh.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{stm32.jpg}
+    \caption{Kit phát triển STM32F103C8T6 Blue Pill}
+    \label{fig:stm32_bluepill}
+\end{figure}
+\subsubsection*{2. Vi điều khiển ESP32 }
+ESP32 đóng vai trò là một Gateway thông minh, chịu trách nhiệm chính về giao diện truyền thông không dây trong hệ thống nhúng. Với việc tích hợp sẵn Wi-Fi và Bluetooth Dual-mode, ESP32 cho phép robot kết nối vào hạ tầng mạng một cách dễ dàng. Trong đồ án này, ESP32 không trực tiếp điều khiển động cơ mà đóng vai trò bộ đệm truyền thông: tiếp nhận lệnh từ môi trường Internet, tiền xử lý và chuyển giao xuống STM32. Khả năng hoạt động ổn định trên các giao thức mạng giúp ESP32 đảm bảo tính liền mạch cho đường truyền điều khiển từ xa. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{ESP32.jpg}
+    \caption{Kit phát triển ESP32}
+    \label{fig:esp32}
+\end{figure}
+\subsubsection*{3. Blynk App }
+Blynk là một nền tảng IoT hỗ trợ xây dựng giao diện điều khiển (App) trên smartphone một cách nhanh chóng và hiệu quả. Hệ thống hoạt động dựa trên cơ chế kết nối giữa thiết bị (ESP32) và ứng dụng thông qua Blynk Cloud. Khái niệm then chốt là các chân ảo (Virtual Pins), giúp tách biệt lớp phần cứng vật lý và lớp phần mềm ứng dụng. Khi người dùng tương tác trên App, dữ liệu được ánh xạ qua các chân ảo này, cho phép truyền nhận dữ liệu trạng thái và lệnh điều khiển linh hoạt mà không bị giới hạn bởi số lượng chân GPIO vật lý của chip.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Blynk.png}
+    \caption{Giao diện ứng dụng Blynk}
+    \label{fig:blynk}
+\end{figure}
+\subsection{Hệ thống Cảm biến và Cơ cấu chấp hành }
+\subsubsection*{1. Cảm biến siêu âm HC-SR04}
+Cảm biến HC-SR04 được sử dụng để xác định vị trí và khoảng cách của đối thủ trong sân đấu. Nguyên lý hoạt động dựa trên việc phát một chùm sóng siêu âm và đo khoảng thời gian từ lúc phát đến khi nhận được tín hiệu phản xạ lại sau khi va chạm với vật cản. Khoảng cách được tính toán dựa trên vận tốc âm thanh trong không khí. Đây là dữ liệu đầu vào quan trọng để robot nhận biết có đối thủ phía trước hay không, từ đó kích hoạt các kịch bản tấn công tự động trong thuật toán Fuzzy Logic. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Ultrasonic_HC_SR04.jpg}
+    \caption{Cảm biến siêu âm HC-SR04}
+    \label{fig:hc_sr04}
+\end{figure}
+\subsubsection*{2. Cảm biến dò line TCRT5000 (Line Follower Sensor)}
+Để đảm bảo robot không di chuyển ra khỏi ranh giới sân đấu (vạch đen), nhóm sử dụng cảm biến TCRT5000. Đây là loại cảm biến quang học tích hợp một đèn LED phát hồng ngoại và một Phototransistor để thu tín hiệu phản xạ. Khi robot đi vào vạch kẻ sân, cường độ tia hồng ngoại phản xạ ngược lại sẽ thay đổi đột ngột so với khi ở trong nền sân đấu. Tín hiệu này được đưa về vi điều khiển để xử lý ngắt tức thời, giúp robot nhanh chóng lùi lại hoặc đổi hướng nhằm tránh bị loại khỏi sân thi đấu.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{TCRT5000.jpg}
+    \caption{Cảm biến dò line TCRT5000}
+    \label{fig:tcrt5000}
+\end{figure}
+\subsubsection*{3. Động cơ DC giảm tốc JGA25-370 DC Geared Motor}
+Động cơ JGA25-370 là dòng động cơ DC giảm tốc trục đồng tâm được nhóm lựa chọn nhờ các thông số kỹ thuật vượt trội, phù hợp với cường độ hoạt động cao của robot đối kháng. Với điện áp định mức 12V, động cơ đạt tốc độ không tải khoảng 280 vòng/phút (RPM), đảm bảo cho robot có vận tốc di chuyển nhanh và khả năng phản xạ linh hoạt trên sân đấu. Điểm ưu việt lớn nhất của dòng động cơ này nằm ở hệ thống hộp số được cấu tạo hoàn toàn từ bánh răng thép (All-metal gears). Kết cấu này không chỉ giúp tăng tuổi thọ thiết bị mà còn cho phép động cơ chịu được mô-men xoắn lớn, giúp robot duy trì lực đẩy mạnh mẽ mà không lo bị mẻ hay trượt bánh răng khi xảy ra va chạm trực diện với đối thủ.\\
+\indent Về hiệu suất vận hành, động cơ có dòng không tải rất thấp (khoảng 70mA) nhưng lại sở hữu lực kéo định mức ấn tượng, giúp tối ưu hóa điện năng tiêu thụ từ pin. Kích thước thân động cơ nhỏ gọn (đường kính 25mm) cùng trục đầu ra chữ D giúp việc lắp đặt bánh xe trở nên chắc chắn, tránh tình trạng bị trượt trục khi xe hoạt động ở cường độ cao. Ngoài ra, việc sử dụng chổi than chất lượng cao bên trong giúp động cơ hoạt động ổn định, giảm thiểu nhiễu điện từ lên hệ thống vi điều khiển STM32. Sự kết hợp giữa tốc độ ổn định và lực kéo bền bỉ giúp JGA25-370 trở thành thành phần then chốt giúp robot chiếm ưu thế trong các pha tranh chấp đẩy mục tiêu ra khỏi vòng sân.\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{JGA25_370_Motor.jpg}
+    \caption{Động cơ DC giảm tốc JGA25-370}
+    \label{fig:jga25-370}
+\end{figure}
+\subsubsection*{4.Mạch điều khiển động cơ L298 Motor Driver}
+Để điều khiển dòng điện và hướng quay cho cặp động cơ JGA25-370, nhóm sử dụng mạch cầu H L298. Đây là module điều khiển động cơ mạnh mẽ, có khả năng chịu dòng đỉnh lên tới 2A cho mỗi kênh, phù hợp với công suất của động cơ giảm tốc kim loại. Mạch L298 cho phép vi điều khiển STM32 can thiệp sâu vào việc điều hướng (tiến, lùi, quay trái, quay phải) thông qua các chân Logic và điều chỉnh tốc độ mượt mà bằng tín hiệu xung PWM. Ngoài ra, module còn tích hợp bộ tản nhiệt lớn, giúp hệ thống vận hành liên tục trong thời gian dài thi đấu mà không bị quá nhiệt, đảm bảo tính ổn định tối đa cho robot. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{L298_Driver.jpg}
+    \caption{Mạch điều khiển động cơ L298}
+    \label{fig:l298}
+\end{figure}
+\subsection{Giao thức truyền nối tiếp UART }
+UART (Universal Asynchronous Receiver-Transmitter) là giao thức truyền thông bất đồng bộ được sử dụng để kết nối STM32 và ESP32. Để đảm bảo dữ liệu không bị trễ hay mất mát, nhóm cấu hình thống nhất tốc độ Baudrate giữa hai bên và xây dựng cấu trúc khung dữ liệu (Frame) bao gồm các byte bắt đầu, byte dữ liệu và byte kết thúc. Đặc biệt, việc sử dụng cơ chế ngắt (Interrupt) trong lập trình giúp vi điều khiển ưu tiên xử lý dữ liệu ngay khi có lệnh từ UART, đảm bảo sự phối hợp giữa hai vi xử lý luôn đạt độ trễ thấp nhất trong quá trình thi đấu. 
+\subsection{Thuật toán Logic mờ (Fuzzy Logic) }
+\subsubsection*{1. Tổng quan Fuzzy Logic}
+Khác với logic nhị phân chỉ có hai giá trị True/False (0 hoặc 1), Logic mờ mô phỏng tư duy con người bằng cách sử dụng các "tập mờ" và "biến ngôn ngữ". Trong đồ án, các giá trị khoảng cách từ cảm biến siêu âm không chỉ là số đo milimet khô khan mà được định nghĩa thành các mức như "Rất gần", "Gần", hay "Xa" và mang giá trị từ 0 đến 1. Cách tiếp cận này giúp hệ thống xử lý được những vùng dữ liệu không rõ ràng và giảm thiểu sự ảnh hưởng của sai số cảm biến vật lý.
+\subsubsection*{2. Quy trình xử lý}
+Quy trình điều khiển mờ cho robot gồm ba giai đoạn chính. Đầu tiên là Mờ hóa (Fuzzification), chuyển đổi giá trị thực từ cảm biến thành các giá trị mờ dựa trên hàm thuộc. Tiếp theo là Thực thi luật (Inference Engine), nơi hệ thống áp dụng các tập luật "Nếu - Thì" (ví dụ: Nếu đối thủ CỰC GẦN thì Tăng tốc TỐI ĐA). Cuối cùng là Giải mờ (Defuzzification), tính toán để chuyển đổi kết quả từ tập mờ ngược lại thành giá trị số cụ thể (xung PWM) gửi tới động cơ. Quy trình này giúp robot vận hành mượt mà và thông minh hơn so với các thuật toán so sánh ngưỡng đơn giản. 
+\section{Các phương pháp nghiên cứu}
+\subsection{Thiết kế sơ đồ hệ thống (System diagram)}
+Sau khi nghiên cứu và tổng hợp các cơ sở lý thuyết liên quan, nhóm tiến hành xây dựng phương pháp nghiên cứu cho hệ thống. Trong giai đoạn này, nhóm thiết kế sơ đồ hệ thống (system diagram) nhằm mô tả tổng quan cấu trúc của hệ thống, thể hiện rõ các khối chức năng chính, các đường truyền tín hiệu, giao thức giao tiếp cũng như mối quan hệ giữa vi xử lý và các phần cứng ngoại vi.\\
+\indent Việc xây dựng system diagram giúp nhóm có cái nhìn tổng thể về hệ thống ngay từ giai đoạn thiết kế, đảm bảo sự liên kết chặt chẽ giữa các thành phần phần cứng và phần mềm. Sơ đồ hệ thống cũng góp phần hạn chế sai sót trong quá trình thi công và lập trình, đồng thời hỗ trợ việc mở rộng và bảo trì hệ thống trong tương lai.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Tongquan.png}
+    \caption{Tổng quan sơ đồ hệ thống.}
+    \label{fig:tongquan}
+\end{figure}
+\subsubsection{Các khối thành phần và vai trò}
+\begin{itemize}[label=-, leftmargin=*]
+    \item Khối xử lý trung tâm (STM32F103C8T6):
+    \begin{itemize}[label=+, leftmargin=1.5em]
+        \item Vai trò: Điều phối toàn bộ hoạt động của robot, thực thi thuật toán Fuzzy Logic, xử lý tín hiệu ngắt từ cảm biến vạch sân, điều khiển tốc độ động cơ qua PWM. 
+        \item Giao tiếp: UART (nhận lệnh từ ESP32), Digital Inputs (đọc TCRT5000), TTL/GPIO (trigger/echo cho HC-SR04), PWM Outputs (điều khiển mạch L298), Timers (tạo xung điều khiển động cơ). 
+    \end{itemize}
+\end{itemize}
+\begin{itemize}[label=-, leftmargin=*]
+    \item Khối Truyền thông và Gateway (ESP32):
+    \begin{itemize}[label=+, leftmargin=1.5em]
+        \item Vai trò: Kết nối Wi-Fi, giao tiếp với Server Blynk để nhận lệnh điều khiển từ smartphone; đóng vai trò bộ đệm truyền tin để giảm tải cho MCU chính.
+        \item Giao tiếp: Wi-Fi (kết nối Internet), UART (truyền lệnh xuống STM32), Data Stream (giao tiếp hai chiều với App Blynk qua các chân Virtual Pins). 
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}[label=-, leftmargin=*]
+    \item Cảm biến Siêu âm (HC-SR04):
+    \begin{itemize}[label=+, leftmargin=1.5em]
+        \item Vai trò: Đo khoảng cách thực tế đến đối thủ trong phạm vi sân đấu, cung cấp dữ liệu đầu vào cho thuật toán tấn công hoặc tìm kiếm. 
+        \item Giao tiếp: Tín hiệu mức logic TTL tới STM32. Sử dụng cơ chế đo thời gian phản xạ của sóng âm thông qua chân Trigger và Echo. 
+    \end{itemize}
+\end{itemize}
+\begin{itemize}[label=-, leftmargin=*]
+    \item Cảm biến Dò line (TCRT5000):
+    \begin{itemize}[label=+, leftmargin=1.5em]
+        \item Vai trò: Phát hiện ranh giới (vạch trắng/đen) của sân đấu để ngăn robot lao ra ngoài vòng thi đấu. 
+        \item Giao tiếp: Digital Input (mức Logic 0/1) tới chân ngắt của STM32 để ưu tiên xử lý dừng/lùi xe ngay lập tức. 
+    \end{itemize}
+\end{itemize}
+\begin{itemize}[label=-, leftmargin=*]
+    \item L298 Motor Driver:
+    \begin{itemize}[label=+, leftmargin=1.5em]
+        \item Vai trò: Khuếch đại tín hiệu điều khiển từ MCU để cấp nguồn công suất cho hai động cơ DC, cho phép đảo chiều và thay đổi tốc độ linh hoạt. 
+        \item Giao tiếp: Nhận tín hiệu PWM và Logic Direction (DIR) từ STM32; xuất điện áp (Voltage) biến thiên với hai động cơ JGA25-370. 
+    \end{itemize}
+\end{itemize}
+\begin{itemize}[label=-, leftmargin=*]
+    \item Động cơ giảm tốc (JGA25-370 280RPM):
+    \begin{itemize}[label=+, leftmargin=1.5em]
+        \item Vai trò: Cơ cấu chấp hành chính, chuyển đổi điện năng thành cơ năng để tạo lực đẩy và di chuyển cho robot. 
+        \item Giao tiếp: Hệ thống hộp số kim loại giúp chịu tải cực lớn khi va chạm và đẩy đối thủ trực diện. 
+    \end{itemize}
+\end{itemize}
+\begin{itemize}[label=-, leftmargin=*]
+    \item Ứng dụng Điều khiển (Blynk App):
+    \begin{itemize}[label=+, leftmargin=1.5em]
+        \item Vai trò: Giao diện HMI trên thiết bị di động cho phép người dùng chuyển đổi chế độ (Auto/Manual), điều hướng robot và giám sát trạng thái hệ thống. 
+        \item Giao tiếp: Giao thức mạng TCP/IP thông qua Blynk Cloud, tương tác với phần cứng thông qua hệ thống chân ảo (Virtual Pins). 
+    \end{itemize}
+\end{itemize}
+
+\subsection{Thiết kế giao thức truyền thông UART }
+Trong hệ thống Sumo Robot, hai vi điều khiển ESP32 và STM32 được kết nối vật lý thông qua giao tiếp UART (Universal Asynchronous Receiver/Transmitter) nhằm truyền tải lệnh điều khiển từ ứng dụng Blynk xuống cơ cấu chấp hành. Phần này trình bày thiết kế giao thức ở tầng ứng dụng và cơ chế xử lý ngắt UART trên STM32 sao cho không làm gián đoạn vòng xử lý chính. 
